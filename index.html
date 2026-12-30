@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>好物省錢日記｜每天一件實用好物，蝦皮精選推薦</title>
+<meta name="description" content="好物省錢日記：每天分享一件實用好物和省錢小發現。居家、3C、生活小物精選，價格實在，慢慢累積成一間店。">
+<meta property="og:title" content="好物省錢日記">
+<meta property="og:description" content="每天一件實用好物，蝦皮精選推薦">
+<meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#fff7f2;color:#222}
+header{background:linear-gradient(135deg,#ee4d2d,#ff7337);color:#fff;padding:28px 18px 20px;text-align:center}
+header h1{font-size:28px;margin-bottom:6px}
+header p{font-size:14px;opacity:.92}
+.disclosure{background:#fff0e8;color:#8a3b1e;font-size:12px;text-align:center;padding:8px 14px;line-height:1.6}
+.controls{position:sticky;top:0;background:#fff7f2;padding:12px 14px;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.controls input,.controls select{width:100%;padding:10px 12px;border:1px solid #f0c9b8;border-radius:10px;font-size:15px;background:#fff;margin-bottom:8px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.cats button{flex:0 0 auto;border:1px solid #ee4d2d;background:#fff;color:#ee4d2d;border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer}
+.cats button.active{background:#ee4d2d;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px;max-width:900px;margin:0 auto}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{background:#fff;border-radius:14px;padding:16px 12px;text-align:center;box-shadow:0 2px 10px rgba(238,77,45,.08);display:flex;flex-direction:column;gap:8px}
+.card .icon{font-size:44px;line-height:1.2}
+.card h2{font-size:15px;line-height:1.4;min-height:42px}
+.card .price{color:#ee4d2d;font-weight:700;font-size:17px}
+.card a.btn{margin-top:auto;background:#ee4d2d;color:#fff;text-decoration:none;border-radius:10px;padding:10px;font-size:15px;font-weight:600}
+.card a.btn:active{background:#d13f21}
+.empty{grid-column:1/-1;text-align:center;color:#888;padding:40px 0}
+footer{text-align:center;font-size:12px;color:#888;padding:24px 16px 36px;line-height:1.8}
+</style>
+</head>
+<body>
+<header>
+<h1>🛒 好物省錢日記</h1>
+<p>每天分享一件實用好物和省錢小發現，商品慢慢累積成一間店。</p>
+</header>
+<div class="disclosure">分潤揭露：透過本站連結購買，我會獲得分潤，不影響你的價格。價格為上架時紀錄，實際售價以蝦皮商品頁為準。</div>
+<div class="controls">
+<input id="q" type="search" placeholder="搜尋商品…" aria-label="搜尋商品">
+<select id="sort" aria-label="價格排序">
+<option value="">預設排序</option>
+<option value="asc">價格：低到高</option>
+<option value="desc">價格：高到低</option>
+</select>
+<div class="cats" id="cats"></div>
+</div>
+<main class="grid" id="grid"></main>
+<footer>
+好物省錢日記 © 2026<br>
+分潤揭露：本站商品連結為蝦皮分潤連結，透過連結購買我會獲得分潤，不影響你的價格。
+</footer>
+<script>
+const PRODUCTS=[
+{name:"磁吸珍奶杯陶瓷內膽保溫杯 BOACUP",price:499,priceLabel:"$499起",cat:"生活",icon:"🧋",url:"https://s.shopee.tw/1BP51X1hmF"},
+{name:"秋冬可穿式羊羔絨毛毯",price:365,priceLabel:"90cm $365／150cm $465",cat:"居家",icon:"🧣",url:"https://s.shopee.tw/AAJqYCLyz1"},
+{name:"雲騰藍牙自拍腳架",price:499,priceLabel:"$499起",cat:"3C",icon:"📸",url:"https://s.shopee.tw/4qIIbPV4VP"},
+{name:"壁掛式刀架／廚房收納架",price:185,priceLabel:"$185～$299",cat:"居家",icon:"🔪",url:"https://s.shopee.tw/2Law2fhlzz"},
+{name:"星空投影燈",price:199,priceLabel:"$199",cat:"居家",icon:"🌌",url:"https://s.shopee.tw/8VBXmPftTZ"},
+{name:"重低音藍芽喇叭",price:289,priceLabel:"$289",cat:"3C",icon:"🔊",url:"https://s.shopee.tw/40j6pEbCIg"},
+{name:"肉片襪子",price:329,priceLabel:"$329",cat:"生活",icon:"🧦",url:"https://s.shopee.tw/1W1kFlx0BZ"},
+{name:"抱抱熊磁吸暖手寶",price:348,priceLabel:"$348起",cat:"生活",icon:"🐻",url:"https://s.shopee.tw/1BOsGG6tjM"},
+{name:"戶外手提保鮮盒",price:131,priceLabel:"$131起",cat:"居家",icon:"🍱",url:"https://s.shopee.tw/7KzUB8YggW"},
+{name:"iPhone 防摔殼",price:145,priceLabel:"$145",cat:"3C",icon:"📱",url:"https://s.shopee.tw/AKd3zXMvD8"},
+{name:"智能語音小夜燈",price:136,priceLabel:"$136",cat:"居家",icon:"💡",url:"https://s.shopee.tw/1Cq5PbhVN"},
+{name:"AirPods 保護套",price:118,priceLabel:"$118～$138",cat:"3C",icon:"🎧",url:"https://s.shopee.tw/6L6sD71p3z"},
+{name:"桌面手機支架",price:240,priceLabel:"$240",cat:"3C",icon:"📲",url:"https://s.shopee.tw/9AR2m0bzc8"},
+{name:"Threads 好物文案模板（站長自製）",price:162,priceLabel:"US$4.9",cat:"數位商品",icon:"📝",url:"https://cashflow033.gumroad.com/l/uynoti"}
+];
+let cat="全部";
+const catsEl=document.getElementById("cats"),grid=document.getElementById("grid"),
+q=document.getElementById("q"),sort=document.getElementById("sort");
+["全部",...new Set(PRODUCTS.map(p=>p.cat))].forEach(c=>{
+  const b=document.createElement("button");b.textContent=c;
+  if(c==="全部")b.classList.add("active");
+  b.onclick=()=>{cat=c;catsEl.querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));render()};
+  catsEl.appendChild(b);
+});
+function render(){
+  let list=PRODUCTS.filter(p=>(cat==="全部"||p.cat===cat)&&p.name.includes(q.value.trim()));
+  if(sort.value==="asc")list=[...list].sort((a,b)=>a.price-b.price);
+  if(sort.value==="desc")list=[...list].sort((a,b)=>b.price-a.price);
+  grid.innerHTML=list.length?list.map(p=>
+    `<article class="card"><div class="icon">${p.icon}</div><h2>${p.name}</h2><div class="price">${p.priceLabel}</div><a class="btn" href="${p.url}" target="_blank" rel="noopener sponsored">去蝦皮看看</a></article>`
+  ).join(""):'<div class="empty">找不到商品，換個關鍵字試試</div>';
+}
+q.oninput=render;sort.onchange=render;render();
+</script>
+</body>
+</html>
