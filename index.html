@@ -37,7 +37,7 @@ footer{text-align:center;font-size:12px;color:#888;padding:24px 16px 36px;line-h
 <h1>🛒 好物省錢日記</h1>
 <p>每天分享一件實用好物和省錢小發現，商品慢慢累積成一間店。</p>
 </header>
-<div class="disclosure">分潤揭露：透過本站連結購買，我會獲得分潤，不影響你的價格。價格為上架時紀錄，實際售價以蝦皮商品頁為準。</div>
+<div class="disclosure">分潤揭露：透過本站蝦皮連結購買，我會獲得分潤，不影響你的價格。LINE 貼圖與文案模板為站長自製商品。價格為上架時紀錄，實際售價以商品頁為準。</div>
 <div class="controls">
 <input id="q" type="search" placeholder="搜尋商品…" aria-label="搜尋商品">
 <select id="sort" aria-label="價格排序">
@@ -50,10 +50,11 @@ footer{text-align:center;font-size:12px;color:#888;padding:24px 16px 36px;line-h
 <main class="grid" id="grid"></main>
 <footer>
 好物省錢日記 © 2026<br>
-分潤揭露：本站商品連結為蝦皮分潤連結，透過連結購買我會獲得分潤，不影響你的價格。
+分潤揭露：本站蝦皮商品連結為分潤連結，透過連結購買我會獲得分潤，不影響你的價格。LINE 貼圖與文案模板為站長自製。
 </footer>
 <script>
 const PRODUCTS=[
+{name:"磁吸收納快充線 Type-C",price:136,priceLabel:"$136起",cat:"3C",icon:"🔌",url:"https://s.shopee.tw/9ARPkCF3B8"},
 {name:"天絲萊賽爾床包組（單人～特大）",price:399,priceLabel:"$399起",cat:"居家",icon:"🛏️",url:"https://s.shopee.tw/4LM8O0DxBf"},
 {name:"磁吸珍奶杯陶瓷內膽保溫杯 BOACUP",price:499,priceLabel:"$499起",cat:"生活",icon:"🧋",url:"https://s.shopee.tw/1BP51X1hmF"},
 {name:"秋冬可穿式羊羔絨毛毯",price:365,priceLabel:"90cm $365／150cm $465",cat:"居家",icon:"🧣",url:"https://s.shopee.tw/AAJqYCLyz1"},
@@ -68,7 +69,12 @@ const PRODUCTS=[
 {name:"智能語音小夜燈",price:136,priceLabel:"$136",cat:"居家",icon:"💡",url:"https://s.shopee.tw/1Cq5PbhVN"},
 {name:"AirPods 保護套",price:118,priceLabel:"$118～$138",cat:"3C",icon:"🎧",url:"https://s.shopee.tw/6L6sD71p3z"},
 {name:"桌面手機支架",price:240,priceLabel:"$240",cat:"3C",icon:"📲",url:"https://s.shopee.tw/9AR2m0bzc8"},
-{name:"Threads 好物文案模板（站長自製）",price:162,priceLabel:"US$4.9",cat:"數位商品",icon:"📝",url:"https://cashflow033.gumroad.com/l/uynoti"}
+{name:"Threads 好物文案模板（站長自製）",price:162,priceLabel:"US$4.9",cat:"數位商品",icon:"📝",url:"https://cashflow033.gumroad.com/l/uynoti"},
+{name:"五黑犬小黑日常 LINE貼圖",price:42,priceLabel:"NT$42",cat:"LINE貼圖",icon:"🐶",url:"https://line.me/S/sticker/39172804"},
+{name:"五黑犬小黑好好說話 LINE貼圖",price:42,priceLabel:"NT$42",cat:"LINE貼圖",icon:"🐶",url:"https://line.me/S/sticker/39198535"},
+{name:"五黑犬小黑好好說話2 LINE貼圖",price:42,priceLabel:"NT$42",cat:"LINE貼圖",icon:"🐶",url:"https://line.me/S/sticker/39198606"},
+{name:"五黑犬小黑羊年賀歲 LINE貼圖",price:60,priceLabel:"NT$60",cat:"LINE貼圖",icon:"🐑",url:"https://line.me/S/sticker/39173682"},
+{name:"五黑犬小黑跨年新年 LINE貼圖",price:42,priceLabel:"NT$42",cat:"LINE貼圖",icon:"🎆",url:"https://line.me/S/sticker/39172908"}
 ];
 let cat="全部";
 const catsEl=document.getElementById("cats"),grid=document.getElementById("grid"),
@@ -84,7 +90,7 @@ function render(){
   if(sort.value==="asc")list=[...list].sort((a,b)=>a.price-b.price);
   if(sort.value==="desc")list=[...list].sort((a,b)=>b.price-a.price);
   grid.innerHTML=list.length?list.map(p=>
-    `<article class="card"><div class="icon">${p.icon}</div><h2>${p.name}</h2><div class="price">${p.priceLabel}</div><a class="btn" href="${p.url}" target="_blank" rel="noopener sponsored">去蝦皮看看</a></article>`
+    `<article class="card"><div class="icon">${p.icon}</div><h2>${p.name}</h2><div class="price">${p.priceLabel}</div><a class="btn" href="${p.url}" target="_blank" rel="noopener sponsored">${p.url.includes("line.me")?"去LINE看看":p.url.includes("gumroad")?"看模板":"去蝦皮看看"}</a></article>`
   ).join(""):'<div class="empty">找不到商品，換個關鍵字試試</div>';
 }
 q.oninput=render;sort.onchange=render;render();
